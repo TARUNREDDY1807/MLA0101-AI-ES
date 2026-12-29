@@ -1,0 +1,25 @@
+T1 Normal operation | reflex | {'score': 81.3, 'delivered': True, 'on_time': True, 'time': 137, 'deadline': 200, 'risk': 1.4, 'energy': 9.3, 'replans': 0, 'path': ['Pharmacy', 'J1', 'J2', 'LiftA', 'UpA', 'Ward']}
+T1 Normal operation | shortest | {'score': 81.3, 'delivered': True, 'on_time': True, 'time': 137, 'deadline': 200, 'risk': 1.4, 'energy': 9.3, 'replans': 0, 'path': ['Pharmacy', 'J1', 'J2', 'LiftA', 'UpA', 'Ward']}
+T1 Normal operation | utility | {'score': 86.0, 'delivered': True, 'on_time': True, 'time': 151, 'deadline': 200, 'risk': 0.8, 'energy': 11.9, 'replans': 0, 'path': ['Pharmacy', 'J1', 'J3', 'J4', 'LiftB', 'UpB', 'Ward']}
+   t=0s at Pharmacy: plan Pharmacy > J1 > J3 > J4 > LiftB > UpB > Ward (cost 194.1)
+T2 Blocked corridor J3-J4 | reflex | {'score': 81.3, 'delivered': True, 'on_time': True, 'time': 137, 'deadline': 220, 'risk': 1.4, 'energy': 9.3, 'replans': 0, 'path': ['Pharmacy', 'J1', 'J2', 'LiftA', 'UpA', 'Ward']}
+T2 Blocked corridor J3-J4 | shortest | {'score': 81.3, 'delivered': True, 'on_time': True, 'time': 137, 'deadline': 220, 'risk': 1.4, 'energy': 9.3, 'replans': 0, 'path': ['Pharmacy', 'J1', 'J2', 'LiftA', 'UpA', 'Ward']}
+T2 Blocked corridor J3-J4 | utility | {'score': 77.8, 'delivered': True, 'on_time': True, 'time': 167, 'deadline': 220, 'risk': 1.6, 'energy': 12.3, 'replans': 1, 'path': ['Pharmacy', 'J1', 'J3', 'J1', 'J2', 'LiftA', 'UpA', 'Ward']}
+   t=0s at Pharmacy: plan Pharmacy > J1 > J3 > J4 > LiftB > UpB > Ward (cost 194.1)
+   t=35s at J3: senses corridor J3-J4 is blocked
+   t=35s at J3: plan J3 > J1 > J2 > LiftA > UpA > Ward (cost 192.3)
+T3 Urgent delivery | reflex | {'score': 81.3, 'delivered': True, 'on_time': True, 'time': 137, 'deadline': 145, 'risk': 1.4, 'energy': 9.3, 'replans': 0, 'path': ['Pharmacy', 'J1', 'J2', 'LiftA', 'UpA', 'Ward']}
+T3 Urgent delivery | shortest | {'score': 81.3, 'delivered': True, 'on_time': True, 'time': 137, 'deadline': 145, 'risk': 1.4, 'energy': 9.3, 'replans': 0, 'path': ['Pharmacy', 'J1', 'J2', 'LiftA', 'UpA', 'Ward']}
+T3 Urgent delivery | utility | {'score': 81.3, 'delivered': True, 'on_time': True, 'time': 137, 'deadline': 145, 'risk': 1.4, 'energy': 9.3, 'replans': 0, 'path': ['Pharmacy', 'J1', 'J2', 'LiftA', 'UpA', 'Ward']}
+   t=0s at Pharmacy: plan Pharmacy > J1 > J2 > LiftA > UpA > Ward (cost 160.6)
+T3b Urgent, tight deadline | reflex | {'score': 17.8, 'delivered': True, 'on_time': False, 'time': 137, 'deadline': 130, 'risk': 1.4, 'energy': 9.3, 'replans': 0, 'path': ['Pharmacy', 'J1', 'J2', 'LiftA', 'UpA', 'Ward']}
+T3b Urgent, tight deadline | shortest | {'score': 17.8, 'delivered': True, 'on_time': False, 'time': 137, 'deadline': 130, 'risk': 1.4, 'energy': 9.3, 'replans': 0, 'path': ['Pharmacy', 'J1', 'J2', 'LiftA', 'UpA', 'Ward']}
+T3b Urgent, tight deadline | utility | {'score': 17.8, 'delivered': True, 'on_time': False, 'time': 137, 'deadline': 130, 'risk': 1.4, 'energy': 9.3, 'replans': 0, 'path': ['Pharmacy', 'J1', 'J2', 'LiftA', 'UpA', 'Ward']}
+   t=0s at Pharmacy: plan Pharmacy > J1 > J2 > LiftA > UpA > Ward (cost 160.6)
+   WARNING: predicted arrival 137s misses the 130s deadline, alert staff
+T4 Lift B out of service | reflex | {'score': 81.3, 'delivered': True, 'on_time': True, 'time': 137, 'deadline': 240, 'risk': 1.4, 'energy': 9.3, 'replans': 0, 'path': ['Pharmacy', 'J1', 'J2', 'LiftA', 'UpA', 'Ward']}
+T4 Lift B out of service | shortest | {'score': 81.3, 'delivered': True, 'on_time': True, 'time': 137, 'deadline': 240, 'risk': 1.4, 'energy': 9.3, 'replans': 0, 'path': ['Pharmacy', 'J1', 'J2', 'LiftA', 'UpA', 'Ward']}
+T4 Lift B out of service | utility | {'score': 78.3, 'delivered': True, 'on_time': True, 'time': 234, 'deadline': 240, 'risk': 1.3, 'energy': 17.3, 'replans': 1, 'path': ['Pharmacy', 'J1', 'J3', 'J4', 'LiftB', 'J4', 'J2', 'LiftA', 'UpA', 'Ward']}
+   t=0s at Pharmacy: plan Pharmacy > J1 > J3 > J4 > LiftB > UpB > Ward (cost 194.1)
+   t=110s: Lift B did not arrive after 30s, marked unavailable
+   t=110s at LiftB: plan LiftB > J4 > J2 > LiftA > UpA > Ward (cost 169.1)
